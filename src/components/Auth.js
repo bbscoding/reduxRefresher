@@ -1,10 +1,21 @@
 import classes from './Auth.module.css';
+import { useDispatch, useSelector } from 'react-redux';
+import { authActions } from '../store/slices/authSlice';
 
 const Auth = () => {
+  const dispatch = useDispatch();
+
+  const login = (event) => {
+    event.preventDefault();
+    dispatch(authActions.login())
+  }
+  const logout = () => {
+    dispatch(authActions.logout)
+  }
   return (
     <main className={classes.auth}>
       <section>
-        <form>
+        <form onSubmit={login}>
           <div className={classes.control}>
             <label htmlFor='email'>Email</label>
             <input type='email' id='email' />
